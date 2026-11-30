@@ -1,0 +1,10 @@
+model,test,images,hit_iou50_conf25,hit_iou30_conf25,hit_iou30_conf10,hit_iou30_conf01,median_score_iou30,dets_per_image_conf25
+new_rubble,real_closeup,200,0.13,0.16,0.205,0.39,0.0,0.72
+new_rubble,real_partial,200,0.07,0.07,0.12,0.305,0.0,0.68
+new_rubble,empty_patch,200,0.535,0.54,0.615,0.835,0.308,0.78
+current,real_closeup,200,0.0,0.0,0.0,0.015,0.0,0.51
+current,real_partial,200,0.0,0.0,0.0,0.0,0.0,0.53
+current,empty_patch,200,0.0,0.0,0.0,0.0,0.0,3.96
+coco,real_closeup,200,0.385,0.4,0.47,0.585,0.063,0.48
+coco,real_partial,200,0.32,0.345,0.43,0.56,0.044,0.39
+coco,empty_patch,200,0.0,0.0,0.0,0.035,0.0,0.03
