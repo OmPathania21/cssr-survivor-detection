@@ -1,0 +1,8 @@
+ultralytics>=8.3
+streamlit>=1.35
+plotly>=5.19
+pandas
+numpy
+pillow
+scikit-learn
+matplotlib

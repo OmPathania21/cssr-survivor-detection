@@ -1,0 +1,50 @@
+# --- System and editor files
+.DS_Store
+~$*
+.~*
+__pycache__/
+*.pyc
+.vscode/
+.idea/
+
+# --- Python environments
+venv/
+.venv/
+env/
+
+# --- Datasets (download from Kaggle; see DATA_SOURCES.md)
+VisDrone_YOLO/
+VisDrone_DEGRADED/
+C2A_SUBSET/
+SARD_CLEAN/
+UAV_SAR_TEST/
+RUBBLE_COMPOSITE/
+downloads/
+*.zip
+
+# --- Generated with local absolute paths (python3 make_configs.py)
+configs/
+
+# --- Large or re-downloadable model files
+# models/best.pt (the trained model used by the app) IS committed.
+yolov8s.pt
+yolov8n.pt
+yolov5*.pt
+yolo26n.pt
+kaggle_output/yolov8s.pt
+kaggle_output/weights/
+**/weights/last.pt
+kaggle_output_rubble/runs/*/weights/
+/runs/
+
+# --- Large intermediate results (scored.csv.gz holds the same data)
+rel/detections.csv.gz
+
+# --- Local app output
+alerts.csv
+
+# --- Private and obsolete files
+resources/
+merge_dataset.py
+visdrone_final.yaml
+visdrone_person.yaml
