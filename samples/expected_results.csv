@@ -1,0 +1,17 @@
+file,labelled_people,candidates_at_25,frame_likelihood,source
+01_uavsar_people.jpg,2,4,0.982,UAV_SAR_TEST/images/15m45d_frame42.jpg
+02_uavsar_single_person.jpg,1,1,0.923,UAV_SAR_TEST/images/30m45d_frame59.jpg
+04_sard_people.jpg,4,5,0.978,SARD_CLEAN/test/images/gss787.jpg
+05_sard_few_people.jpg,2,2,0.964,SARD_CLEAN/test/images/gss1758.jpg
+06_c2a_collapsed_building_unseen.png,35,36,0.959,C2A_SUBSET/test/images/collapsed_building_image0124_3.png
+07_visdrone_clean.jpg,26,28,0.981,VisDrone_YOLO/images/val/0000069_00483_d_0000002.jpg
+08_visdrone_crowd.jpg,93,82,0.945,VisDrone_YOLO/images/val/0000295_02900_d_0000034.jpg
+09_visdrone_no_people.jpg,0,0,0.087,VisDrone_YOLO/images/val/0000103_04948_d_0000035.jpg
+10_low_light_L2_moderate.jpg,26,27,0.984,VisDrone_DEGRADED/test/LOW_LIGHT/level_2/images/0000069_00483_d_0000002.jpg
+10_low_light_L4_severe.jpg,26,30,0.983,VisDrone_DEGRADED/test/LOW_LIGHT/level_4/images/0000069_00483_d_0000002.jpg
+11_motion_blur_L2_moderate.jpg,26,29,0.982,VisDrone_DEGRADED/test/MOTION_BLUR/level_2/images/0000069_00483_d_0000002.jpg
+11_motion_blur_L4_severe.jpg,26,26,0.981,VisDrone_DEGRADED/test/MOTION_BLUR/level_4/images/0000069_00483_d_0000002.jpg
+12_noise_contrast_L2_moderate.jpg,26,26,0.982,VisDrone_DEGRADED/test/NOISE_CONTRAST/level_2/images/0000069_00483_d_0000002.jpg
+12_noise_contrast_L4_severe.jpg,26,18,0.963,VisDrone_DEGRADED/test/NOISE_CONTRAST/level_4/images/0000069_00483_d_0000002.jpg
+13_occlusion_L2_moderate.jpg,25,27,0.98,VisDrone_DEGRADED/test/OCCLUSION/level_2/images/0000069_00483_d_0000002.jpg
+13_occlusion_L4_severe.jpg,18,29,0.968,VisDrone_DEGRADED/test/OCCLUSION/level_4/images/0000069_00483_d_0000002.jpg
