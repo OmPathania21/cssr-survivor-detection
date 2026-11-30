@@ -1,0 +1,5 @@
+group,model,images,people,R_max,R_at_conf0.25,P_at_conf0.25,R_at_conf0.10,P_at_conf0.10,P_at_R80,mAP50,mAP50_95
+unseen_backgrounds,yolov8s_all,75,2848,0.928,0.806,0.776,0.844,0.642,0.789,0.823,0.563
+unseen_backgrounds,coco_yolov8s,75,2848,0.542,0.178,0.429,0.251,0.366,,0.207,0.106
+seen_backgrounds,yolov8s_all,225,8310,0.940,0.824,0.830,0.853,0.722,0.868,0.848,0.582
+seen_backgrounds,coco_yolov8s,225,8310,0.522,0.189,0.411,0.253,0.346,,0.195,0.100

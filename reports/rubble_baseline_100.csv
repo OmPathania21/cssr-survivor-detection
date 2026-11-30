@@ -1,0 +1,9 @@
+model,conf,images,people,recall_iou50,precision_iou50,recall_iou30,precision_iou30,dets_per_image,away_per_image,images_with_away
+trained_best.pt,0.25,100,100,0.0,0.0,0.01,0.037,0.27,0.26,0.18
+trained_best.pt,0.1,100,100,0.01,0.011,0.01,0.011,0.91,0.89,0.42
+trained_best.pt,0.05,100,100,0.01,0.005,0.01,0.005,2.01,1.98,0.63
+trained_best.pt,0.01,100,100,0.01,0.001,0.02,0.002,11.07,10.96,0.95
+coco_baseline,0.25,100,100,0.72,0.878,0.74,0.902,0.82,0.04,0.04
+coco_baseline,0.1,100,100,0.78,0.639,0.83,0.68,1.22,0.19,0.18
+coco_baseline,0.05,100,100,0.8,0.5,0.84,0.525,1.6,0.38,0.23
+coco_baseline,0.01,100,100,0.86,0.168,0.89,0.174,5.11,2.61,0.64
