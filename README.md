@@ -49,9 +49,11 @@ pip install -r requirements.txt
 
 **3. Start the app**
 ```bash
-streamlit run app.py
+python server.py
 ```
-It opens in your browser at http://localhost:8501. Press **Ctrl + C** in the terminal to stop it.
+Open http://localhost:8000 in your browser (works on phones and tablets too: set `HOST=0.0.0.0` to reach it from another device on your network; the Camera tab needs https or localhost). Press **Ctrl + C** in the terminal to stop it.
+
+The previous Streamlit console is still available with `streamlit run app.py`.
 
 **4. Try it**
 - **Live analysis:** upload images from the `samples/` folder, a video, or a camera photo.
@@ -73,7 +75,8 @@ For best results, use drone-style images like the samples. The model was trained
 
 | Path | What it is |
 |---|---|
-| `app.py` | Operator web app (Streamlit) |
+| `server.py`, `engine.py`, `web/` | Operator web app: FastAPI backend and a responsive HTML/JS front end (no Streamlit) |
+| `app.py` | Previous Streamlit operator app (kept for reference) |
 | `reliability.py` | Records detections, fits the reliability classifier and compares scores |
 | `train.py`, `evaluate.py` | Train a model; score it on all test sets |
 | `make_degraded.py` | Adds low light, blur, noise and occlusion at four levels |
