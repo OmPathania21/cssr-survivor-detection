@@ -6,3 +6,7 @@ numpy
 pillow
 scikit-learn
 matplotlib
+fastapi>=0.110
+uvicorn>=0.29
+python-multipart
+opencv-python-headless

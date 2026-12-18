@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>CSSR Survivor Detection · Operator Console</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛰️</text></svg>">
+<link rel="stylesheet" href="styles.css">
+<script defer src="https://cdn.plot.ly/plotly-basic-2.35.2.min.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">🛰️</span>
+    <div>
+      <h1>CSSR Survivor Detection</h1>
+      <p class="sub">Operator console · decision support for collapsed-structure search &amp; rescue</p>
+    </div>
+  </div>
+  <nav class="nav" id="nav" aria-label="Screens">
+    <button data-view="live" class="on"><span class="ic">🛰️</span><span>Live analysis</span></button>
+    <button data-view="perf"><span class="ic">📊</span><span>Performance</span></button>
+    <button data-view="how"><span class="ic">🧠</span><span>How it works</span></button>
+  </nav>
+</header>
+
+<div class="shell">
+  <aside class="side" id="side">
+    <details open id="settings">
+      <summary>Settings</summary>
+      <section>
+        <h2>System</h2>
+        <dl class="kv">
+          <dt>Detector</dt><dd id="sys-det">…</dd>
+          <dt>Person likelihood</dt><dd id="sys-rel">…</dd>
+        </dl>
+      </section>
+      <section>
+        <h2>Thresholds</h2>
+        <label class="slider">Show candidates ≥ <output id="o-show">25%</output>
+          <input type="range" id="show" min="0" max="1" step="0.05" value="0.25"></label>
+        <label class="slider">Raise alert when frame ≥ <output id="o-alert">50%</output>
+          <input type="range" id="alert" min="0" max="1" step="0.05" value="0.5"></label>
+        <label class="field">Video: analyse every Nth frame
+          <input type="number" id="every" min="1" max="300" value="15" inputmode="numeric"></label>
+        <div class="legend">
+          <span class="tag likely">● Likely person ≥ 60%</span>
+          <span class="tag possible">● Possible ≥ 30%</span>
+          <span class="tag unlikely">● Unlikely</span>
+        </div>
+      </section>
+      <section>
+        <h2>Alert log</h2>
+        <div id="alertlog" class="alertlog"><p class="muted">No alerts yet.</p></div>
+      </section>
+    </details>
+  </aside>
+
+  <main id="main" tabindex="-1">
+    <!-- ================= LIVE ================= -->
+    <section id="view-live" class="view">
+      <div class="seg" role="tablist" id="srcseg" aria-label="Source">
+        <button role="tab" data-src="image" class="on">Images</button>
+        <button role="tab" data-src="video">Video</button>
+        <button role="tab" data-src="camera">Camera</button>
+      </div>
+
+      <div id="src-image" class="srcpane">
+        <label class="drop" id="drop">
+          <input type="file" id="file-image" accept="image/jpeg,image/png" multiple hidden>
+          <span class="big">Drop drone / camera images here</span>
+          <span class="muted">or tap to choose · JPG / PNG · GPS is read from EXIF</span>
+        </label>
+        <div id="thumbs" class="thumbs" hidden></div>
+      </div>
+      <div id="src-video" class="srcpane" hidden>
+        <label class="drop">
+          <input type="file" id="file-video" accept="video/mp4,video/quicktime,video/x-msvideo,.mp4,.mov,.avi" hidden>
+          <span class="big">Drop a drone video here</span>
+          <span class="muted">or tap to choose · MP4 / MOV / AVI</span>
+        </label>
+        <div id="vidpanel" hidden>
+          <div id="timeline" class="chart"></div>
+          <label class="slider">Inspect frame at <output id="o-frame">0.0 s</output>
+            <input type="range" id="frame" min="0" max="0" step="1" value="0"></label>
+        </div>
+      </div>
+      <div id="src-camera" class="srcpane" hidden>
+        <div class="cam">
+          <video id="cam" playsinline muted></video>
+          <div class="camctl">
+            <button class="btn" id="cam-start">Start camera</button>
+            <button class="btn primary" id="cam-shot" disabled>Take picture</button>
+          </div>
+          <p class="muted" id="cam-msg"></p>
+        </div>
+      </div>
+
+      <div id="busy" class="busy" hidden><span class="spin"></span><span id="busy-msg">Analysing…</span></div>
+      <div id="error" class="error" role="alert" hidden></div>
+      <div id="result"></div>
+    </section>
+
+    <!-- ================= PERFORMANCE ================= -->
+    <section id="view-perf" class="view" hidden>
+      <div id="perf"><p class="muted">Loading…</p></div>
+    </section>
+
+    <!-- ================= HOW IT WORKS ================= -->
+    <section id="view-how" class="view" hidden>
+      <article class="prose">
+        <h2>Pipeline</h2>
+        <ol>
+          <li><b>Detector:</b> YOLOv8s, COCO-pretrained, fine-tuned at 960 px on VisDrone (aerial people), VisDrone with synthetic
+            degradations (low light, motion blur, noise/dust, rubble occlusion), C2A (disaster scenes) and SARD (search-and-rescue poses).
+            Run at a <b>low threshold (conf ≥ 0.01)</b> so as few people as possible are missed.</li>
+          <li><b>Reliability classifier:</b> logistic regression predicting <i>is this detection a real person?</i> from confidence,
+            box size, aspect ratio, relative area and image conditions (brightness, contrast, sharpness, clutter).
+            Trained with 2-fold cross-validation grouped by scene; the <i>blind</i> variant measures conditions from the image,
+            so it works on a real drone where the degradation is unknown.</li>
+          <li><b>Survivor likelihood</b> (shown as <i>person likelihood</i> on the live screen): the classifier's probability, per candidate;
+            the frame likelihood is the most likely candidate. Every detected person is flagged, because the model cannot tell
+            whether someone is injured, trapped or safe. It estimates whether a detection is a real person, not whether that person is alive.
+            Treat it as a guide for ranking, not an exact probability: its calibration improved overall but got worse on UAV-SAR.</li>
+          <li><b>Operator in the loop:</b> alerts are raised above a threshold and must be confirmed. The system does <b>not</b> decide
+            whether a person is alive; thermal, breathing-motion (video) and radar/acoustic sensing are future work.</li>
+        </ol>
+        <h2>Limits of these results</h2>
+        <ul>
+          <li>The classifier was <b>not</b> better than plain YOLO confidence at ranking detections, so the detector provides the gain.</li>
+          <li>The model loaded here was fitted on detections from all the test sets. The scores on the performance tab come from
+            the cross-validated models, so they apply to scenes each model had not seen.</li>
+          <li>Degradations and C2A people are synthetic. The system has not been tested on real people in real collapsed buildings.</li>
+        </ul>
+      </article>
+      <div id="weights" class="chart tall"></div>
+    </section>
+  </main>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
